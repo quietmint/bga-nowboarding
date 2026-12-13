@@ -88,6 +88,7 @@ define(["dojo", "dojo/_base/declare", "ebg/core/gamegui", "ebg/counter"], functi
 
   // Viewport
   const viewportEl = document.querySelector('meta[name="viewport"]');
+  viewportEl.content = "width=850,interactive-widget=resizes-content";
   const debounce = (callback, ctx, wait) => {
     let timeout;
     return (...args) => {
@@ -116,6 +117,25 @@ define(["dojo", "dojo/_base/declare", "ebg/core/gamegui", "ebg/counter"], functi
 
     setup(gamedatas) {
       console.log("🐣 Setup", gamedatas);
+
+      this.bga.gameArea.getElement().insertAdjacentHTML(
+        "beforeend",
+        `<div id="nbroot">
+  <div id="nbscale">
+    <div id="manifests-top" class="manifests"></div>
+    <div id="nbmap" class="map">
+      <div id="manifests-right" class="manifests"></div>
+    </div>
+    <div id="manifests-bottom" class="manifests"></div>
+  </div>
+  <div id="nbchat">
+    <div id="nbchatheader">
+      <i class="fa fa-comment" aria-hidden="true"></i>
+    </div>
+    <div id="nbchatscroll"></div>
+  </div>
+</div>`,
+      );
 
       // Setup flight plans (game over)
       if (gamedatas.plans) {
@@ -220,7 +240,7 @@ define(["dojo", "dojo/_base/declare", "ebg/core/gamegui", "ebg/counter"], functi
       this.notifqueue.setSynchronous("weather", 2000);
 
       // Setup preferences
-      this.onGameUserPreferenceChanged(150, this.getGameUserPreference(150));
+      this.onGameUserPreferenceChanged(150, this.bga.userPreferences.get(150));
     },
 
     // ----------------------------------------------------------------------
@@ -1921,12 +1941,12 @@ define(["dojo", "dojo/_base/declare", "ebg/core/gamegui", "ebg/counter"], functi
 
       let plansEl = document.getElementById("nbplans");
       if (!plansEl) {
-        const resultEl = document.getElementById("pagesection_gameresult");
-        resultEl.insertAdjacentHTML("afterbegin", `<div id='nbdepartures'>${_("Departures")}</div><div id='nbplans'></div>`);
+        const rootEl = document.getElementById("nbroot");
+        rootEl.insertAdjacentHTML("beforebegin", `<div id="nbdepartures">${_("Departures")}</div><div id="nbplans"></div>`);
         plansEl = document.getElementById("nbplans");
       }
       plansEl.innerHTML = tables.join("");
-      document.querySelectorAll("#nbplans th").forEach((th) => {
+      plansEl.querySelectorAll("th").forEach((th) => {
         th.addEventListener("click", () => this.renderFlightPlans(th.dataset.sort));
       });
     },

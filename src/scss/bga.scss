@@ -7,7 +7,8 @@ html {
 html,
 #loader_mask,
 .mode_3d #game_play_area_background,
-#nbroot {
+#nbroot,
+#nbplans {
   background: #2383ba;
 }
 
@@ -118,7 +119,9 @@ html,
   --mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top/16px 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/16px 51% repeat-x;
   background-color: $color-grey-300;
   color: $color-grey-800;
-  font: 14px/1.25 Consolas, monospace;
+  font:
+    14px/1.25 Consolas,
+    monospace;
   margin: 10px;
   mask: var(--mask);
   -webkit-mask: var(--mask);

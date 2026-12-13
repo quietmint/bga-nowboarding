@@ -4,9 +4,10 @@
   color: white;
   font: bold 20px/1 Consolas, monospace;
   letter-spacing: 2px;
-  margin: 14px;
+  margin: 14px auto;
   text-align: center;
   text-transform: uppercase;
+  max-width: 750px;
 }
 
 #nbplans {
@@ -14,7 +15,8 @@
   border: 2px solid white;
   box-shadow: 5px 5px 5px 0 rgba(0, 0, 0, 0.2);
   display: flex;
-  margin-bottom: 14px;
+  margin: 0 auto 14px;
+  max-width: 750px;
 
   table {
     color: white;

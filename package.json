@@ -1,0 +1,13 @@
+{
+  "devDependencies": {
+    "@babel/cli": "^7.23.0",
+    "@babel/core": "^7.23.2",
+    "@babel/preset-env": "^7.23.2",
+    "sass": "^1.105.1"
+  },
+  "scripts": {
+    "build:css": "sass --style compressed --no-source-map src/scss/index.scss nowboarding.css",
+    "build:js": "npx babel src/js/index.js --out-file nowboarding.js",
+    "prepare": "npm run prepare:css && npm run prepare:js"
+  }
+}

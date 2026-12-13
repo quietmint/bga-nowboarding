@@ -1,6 +1,4 @@
 #!/bin/bash -ex
-cd src
-[[ $1 == "css" ]] && sass --style compressed --no-source-map index.scss ../nowboarding.css
-[[ $1 == 'js' ]] && npx babel index.js --out-file ../nowboarding.js
-cd ..
+[[ $1 == "css" ]] && npm run build:css
+[[ $1 == "js" ]] && npm run build:js
 bga nowboarding
