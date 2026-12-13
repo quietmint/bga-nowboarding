@@ -11,17 +11,6 @@
  */
 
 $machinestates = [
-    // BGA framework state, do not modify
-    N_STATE_BEGIN => [
-        'name' => 'gameSetup',
-        'action' => 'stGameSetup',
-        'description' => '',
-        'transitions' => [
-            '' => N_STATE_BUILD
-        ],
-        'type' => 'manager',
-    ],
-
     N_STATE_BUILD => [
         'name' => 'build',
         'action' => 'stInitPrivate',
@@ -182,15 +171,5 @@ $machinestates = [
             'flyPrivate' => N_STATE_FLY_PRIVATE,
         ],
         'type' => 'private',
-    ],
-
-    // BGA framework state, do not modify
-    N_STATE_END => [
-        'name' => 'gameEnd',
-        'description' => clienttranslate('End of game'),
-        'type' => 'manager',
-        'action' => 'stGameEnd',
-        'args' => 'argGameEnd',
-        'updateGameProgression' => true,
     ]
 ];
